@@ -23,20 +23,20 @@
   }
 
   html, body {
-    height: 100%;
+    min-height: 100%;
     background: var(--bg);
     color: var(--text);
     font-family: 'DM Mono', monospace;
-    overflow: hidden;
+    overflow-x: hidden;
   }
 
   #app {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 1.5rem 1.25rem;
     position: relative;
   }
 
@@ -51,7 +51,7 @@
     opacity: .5;
   }
 
-  .screen { display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: 680px; animation: fadeIn .4s ease; }
+  .screen { display: none; flex-direction: column; align-items: center; justify-content: flex-start; width: 100%; max-width: 680px; animation: fadeIn .4s ease; padding: 2rem 0; }
   .screen.active { display: flex; }
 
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -83,16 +83,16 @@
     letter-spacing: .2em;
     color: var(--muted);
     text-transform: uppercase;
-    margin-bottom: 3rem;
+    margin-bottom: 1.5rem;
   }
 
   .intro-title {
     font-family: 'Fraunces', serif;
-    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    font-size: clamp(2.2rem, 10vw, 4.5rem);
     font-weight: 700;
     line-height: 1.05;
     text-align: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     background: linear-gradient(135deg, var(--text) 60%, var(--muted));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -104,7 +104,7 @@
     color: var(--muted);
     text-align: center;
     letter-spacing: .04em;
-    margin-bottom: 3rem;
+    margin-bottom: 1.5rem;
     line-height: 1.8;
     max-width: 460px;
   }
@@ -113,10 +113,10 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 2rem 2.5rem;
+    padding: 1.25rem 1.25rem;
     width: 100%;
     max-width: 520px;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
   }
 
   .instruction-box p {
@@ -200,7 +200,7 @@
     letter-spacing: .15em;
     color: var(--muted);
     text-transform: uppercase;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
     gap: .5rem;
@@ -216,11 +216,11 @@
   /* STIMULUS */
   #stimulus-word {
     font-family: 'Fraunces', serif;
-    font-size: clamp(4rem, 12vw, 7rem);
+    font-size: clamp(3rem, 15vw, 7rem);
     font-weight: 700;
     text-align: center;
     line-height: 1;
-    margin-bottom: 3.5rem;
+    margin-bottom: 2rem;
     transition: opacity .12s;
     min-height: 1.1em;
     letter-spacing: -.02em;
@@ -229,23 +229,26 @@
   /* COLOR BUTTONS */
   .color-grid {
     display: flex;
-    gap: .75rem;
+    gap: .6rem;
     flex-wrap: wrap;
     justify-content: center;
     max-width: 520px;
+    padding: 0 .5rem;
   }
 
   .color-btn {
-    padding: .75rem 1.5rem;
+    padding: .85rem 1.4rem;
     border-radius: 100px;
     border: 1.5px solid transparent;
     font-family: 'DM Mono', monospace;
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: .06em;
     cursor: pointer;
     transition: transform .12s, opacity .12s, border-color .12s;
     font-weight: 500;
     background: transparent;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   .color-btn:hover { transform: scale(1.05); }
   .color-btn:active { transform: scale(.95); }
@@ -298,11 +301,11 @@
 
   .metric-card {
     flex: 1;
-    min-width: 140px;
+    min-width: 120px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 1.4rem 1.2rem;
+    padding: 1rem 1rem;
     text-align: center;
   }
 
@@ -405,10 +408,26 @@
   .stroop-insight strong { color: var(--c-verde); font-weight: 500; }
 
   /* SCROLLABLE RESULTS */
-  #screen-results { overflow-y: auto; max-height: 100vh; padding: 3rem 1rem; justify-content: flex-start; }
+  #screen-results { overflow-y: auto; padding: 2rem 0 3rem; justify-content: flex-start; }
 
   /* SEPARATOR */
   .sep { width: 40px; height: 1px; background: var(--border); margin: 1.5rem auto; }
+
+  @media (max-width: 480px) {
+    .intro-logo { margin-bottom: 1rem; letter-spacing: .12em; }
+    .intro-subtitle { font-size: 12px; margin-bottom: 1rem; }
+    .instruction-box { padding: 1rem; }
+    .instruction-box p { font-size: 13px; line-height: 1.7; }
+    .example-word { font-size: 1.3rem; }
+    .btn-primary { width: 100%; text-align: center; }
+    .btn-ghost { width: 100%; text-align: center; }
+    .color-btn { padding: .9rem 1.1rem; font-size: 12px; }
+    .metric-card { min-width: 100px; }
+    #chart-container { padding: 1rem; }
+    .bar-label { width: 72px; font-size: 10px; }
+    .stroop-insight { font-size: 12px; padding: 1rem 1.1rem; }
+    .results-sub { margin-bottom: 1.5rem; }
+  }
 </style>
 </head>
 <body>
