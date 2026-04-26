@@ -215,15 +215,16 @@
 
   /* STIMULUS */
   #stimulus-word {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(3rem, 15vw, 7rem);
-    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    font-size: clamp(2.59rem, 12.96vw, 6.05rem);
+    font-weight: 400;
+    font-weight: 400;
     text-align: center;
     line-height: 1;
-    margin-bottom: 2rem;
+    margin-bottom: 4rem;
     transition: opacity .12s;
     min-height: 1.1em;
-    letter-spacing: -.02em;
+    letter-spacing: .02em;
   }
 
   /* COLOR BUTTONS */
@@ -237,11 +238,11 @@
   }
 
   .color-btn {
-    padding: .85rem 1.4rem;
+    padding: 1.02rem 1.68rem;
     border-radius: 100px;
     border: 1.5px solid transparent;
     font-family: 'DM Mono', monospace;
-    font-size: 13px;
+    font-size: 18px;
     letter-spacing: .06em;
     cursor: pointer;
     transition: transform .12s, opacity .12s, border-color .12s;
@@ -413,6 +414,19 @@
   /* SEPARATOR */
   .sep { width: 40px; height: 1px; background: var(--border); margin: 1.5rem auto; }
 
+  @keyframes shake {
+    0%   { transform: translateX(0); }
+    15%  { transform: translateX(-8px); }
+    30%  { transform: translateX(8px); }
+    45%  { transform: translateX(-6px); }
+    60%  { transform: translateX(6px); }
+    75%  { transform: translateX(-3px); }
+    90%  { transform: translateX(3px); }
+    100% { transform: translateX(0); }
+  }
+
+  .shake { animation: shake .5s ease; }
+
   @media (max-width: 480px) {
     .intro-logo { margin-bottom: 1rem; letter-spacing: .12em; }
     .intro-subtitle { font-size: 12px; margin-bottom: 1rem; }
@@ -464,7 +478,7 @@
   <!-- PRACTICE -->
   <div id="screen-practice" class="screen">
     <div class="phase-label">Prática</div>
-    <div id="practice-word" id="stimulus-word" style="font-family:'Fraunces',serif;font-size:clamp(4rem,12vw,7rem);font-weight:700;text-align:center;line-height:1;margin-bottom:3.5rem;min-height:1.1em;letter-spacing:-.02em;"></div>
+    <div id="practice-word" id="stimulus-word" style="font-family:'DM Mono',monospace;font-size:clamp(2.59rem,12.96vw,6.05rem);font-weight:400;text-align:center;line-height:1;margin-bottom:4rem;min-height:1.1em;letter-spacing:.02em;"></div>
     <div class="color-grid" id="practice-buttons"></div>
     <div id="practice-feedback"></div>
     <div id="practice-next" style="display:none;margin-top:1.5rem;text-align:center;">
@@ -477,7 +491,7 @@
   <!-- TEST -->
   <div id="screen-test" class="screen">
     <div class="phase-label">Teste</div>
-    <div id="stimulus-word" style="font-family:'Fraunces',serif;font-size:clamp(4rem,12vw,7rem);font-weight:700;text-align:center;line-height:1;margin-bottom:3.5rem;min-height:1.1em;letter-spacing:-.02em;"></div>
+    <div id="stimulus-word" style="font-family:'DM Mono',monospace;font-size:clamp(2.59rem,12.96vw,6.05rem);font-weight:400;text-align:center;line-height:1;margin-bottom:4rem;min-height:1.1em;letter-spacing:.02em;"></div>
     <div class="color-grid" id="test-buttons"></div>
   </div>
 
@@ -653,14 +667,25 @@ function handleTestClick(colorName) {
   const rt = performance.now() - trialStart;
   document.getElementById('test-buttons').style.pointerEvents = 'none';
   const t = trials[currentTrial];
-  results.push({ congruent: t.congruent, correct: colorName === t.inkColor, rt });
+  const correct = colorName === t.inkColor;
+  results.push({ congruent: t.congruent, correct, rt });
+
+  if (!correct) {
+    const app = document.getElementById('app');
+    app.classList.add('shake');
+    app.addEventListener('animationend', () => app.classList.remove('shake'), { once: true });
+  }
+
   currentTrial++;
   updateProgress();
-  if (currentTrial < trials.length) {
-    showTrialStimulus();
-  } else {
-    showResults();
-  }
+  const delay = correct ? 0 : 520;
+  setTimeout(() => {
+    if (currentTrial < trials.length) {
+      showTrialStimulus();
+    } else {
+      showResults();
+    }
+  }, delay);
 }
 
 // RESULTS
